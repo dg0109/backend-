@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de {{ producto.nombre }}</title>
+    <link rel="stylesheet" href="{% static 'productos/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'lista_productos' %}">← Volver a iPhoneDG</a>
+    </nav>
+    
+    <div style="max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+        <h1>{{ producto.nombre }}</h1>
+        
+        <div style="display: flex; gap: 30px; align-items: flex-start;">
+            
+            <div style="flex: 0 0 40%;">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="max-width: 100%; height: auto; border-radius: 4px;">
+                {% endif %}
+            </div>
+
+            <div style="flex: 1;">
+                <p style="font-size: 1.5em; color: #5cb85c;"><strong>Precio:</strong> ${{ producto.precio }}</p>
+                <p><strong>Stock disponible:</strong> {{ producto.stock }} unidades</p>
+                <p><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+                
+                <h3>Descripción:</h3>
+                <p>{{ producto.descripcion }}</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
